@@ -1,0 +1,70 @@
+name: Cross-Repo Docker Compose CI
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout monolito_api
+        uses: actions/checkout@v4
+        with:
+          path: services/api-monolito
+
+      - name: Checkout docker repository
+        uses: actions/checkout@v4
+        with:
+          repository: iv-squad-13/docker
+          token: ${{ secrets.ORG_ACCESS_TOKEN }}
+          path: docker
+
+      - name: Set up Java with Maven cache
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build monolito_api with cache
+        working-directory: docker
+        run: |
+          docker buildx bake \
+            --allow=fs.read=.. \
+            --file docker-compose.yml \
+            --set *.cache-from=type=gha \
+            --set *.cache-to=type=gha,mode=max \
+            --load \
+            monolito_api
+          docker images
+
+      - name: Tag previous image (if exists)
+        continue-on-error: true
+        run: |
+          IMAGE_BASE="${{ secrets.DOCKERHUB_USERNAME }}/monolito_api"
+          docker pull $IMAGE_BASE:latest || exit 0
+          docker tag  $IMAGE_BASE:latest $IMAGE_BASE:previous
+          docker push $IMAGE_BASE:previous
+
+      - name: Tag & Push new images
+        run: |
+          docker images
+          IMAGE_BASE="${{ secrets.DOCKERHUB_USERNAME }}/monolito_api"
+          VERSION_TAG=$(date +'%Y%m%d%H%M')
+
+          docker tag s13-monolito_api:latest $IMAGE_BASE:latest
+          docker tag s13-monolito_api:latest $IMAGE_BASE:$VERSION_TAG
+
+          docker push $IMAGE_BASE:latest
+          docker push $IMAGE_BASE:$VERSION_TAG

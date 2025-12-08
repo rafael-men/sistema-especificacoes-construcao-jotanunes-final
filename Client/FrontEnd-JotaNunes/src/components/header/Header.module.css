@@ -1,0 +1,114 @@
+.container {
+  display: flex;
+  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  padding-left: 1.5rem;
+  z-index: 999;
+}
+
+.leftContent {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.toggleButton {
+  background: none;
+  border: none;
+  color: var(--font_color-secondary);
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.userInfo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--font_color-secondary);
+}
+
+.userImg {
+  width: 30px;
+  height: auto;
+}
+
+.buttons {
+  display: flex;
+  gap: 1rem;
+}
+
+.logoutButton {
+  width: 100%;
+  padding: 0 1rem;
+  border: none;
+  border-radius: 0 1rem;
+  font-size: 1rem;
+  cursor: pointer;
+  text-align: center;
+  background-color: var(--vermelho);
+  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+  color: var(--font_color-primary);
+  transition:
+    background-color 0.2s,
+    opacity 0.2s;
+}
+
+.notificationButton {
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+  position: relative;
+  width: 50px;
+  height: 30px;
+  margin-right: 1rem;
+}
+
+.notificationImg {
+  width: 35px;
+  height: 35px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  object-fit: contain;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.iconDefault {
+  opacity: 1;
+}
+
+.iconHover {
+  opacity: 0;
+}
+
+.notificationButton:hover .iconDefault {
+  opacity: 0;
+}
+
+.notificationButton:hover .iconHover {
+  opacity: 1;
+}
+
+.sidebarActive {
+  /* Classe para quando sidebar está aberto */
+}
+
+@media (max-width: 768px) {
+  .leftContent {
+    width: 100%;
+  }
+
+  .container.sidebarActive .userInfo {
+    display: none;
+  }
+
+  .container.sidebarActive .buttons {
+    display: none;
+  }
+}

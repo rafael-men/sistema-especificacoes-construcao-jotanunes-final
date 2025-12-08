@@ -1,0 +1,236 @@
+.modal {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.65);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  animation: fadeIn 0.3s ease;
+  backdrop-filter: blur(4px);
+  padding: 1rem;
+}
+
+.modalContent {
+  background-color: var(--background-color);
+  color: var(--font_color-secondary);
+  border-radius: 12px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 1100px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  animation: slideUp 0.3s ease;
+  position: relative;
+}
+
+.closeButton {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: var(--vermelho);
+  color: var(--font_color-primary);
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+strong {
+  padding: 0;
+}
+
+.closeButton:hover {
+  background: #a31313;
+  transform: scale(1.05);
+}
+
+.modalContent h2 {
+  margin-bottom: 1rem;
+  color: var(--font_color-secondary);
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+.modalContent h3 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--font_color-secondary);
+  border-bottom: 1px solid var(--cinza);
+  padding-bottom: 0.3rem;
+}
+
+.modalContent p {
+  line-height: 1.5;
+  margin-bottom: 0.5rem;
+}
+
+.modalContent ul {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 1rem;
+}
+
+.modalContent li {
+  background: var(--cinza_medio);
+  color: var(--font_color-secondary);
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+  transition: background 0.2s ease;
+}
+
+.modalContent li:hover {
+  background: var(--background-even);
+}
+
+.modalContent::-webkit-scrollbar {
+  width: 8px;
+}
+
+.modalContent::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb-color);
+  border-radius: 10px;
+}
+
+.modalContent::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover-color);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .modalContent {
+    padding: 1.5rem;
+    width: 100%;
+    max-width: 95%;
+  }
+}
+
+@media (max-width: 480px) {
+  .modalContent {
+    padding: 1.2rem;
+    width: 100%;
+    font-size: 0.95rem;
+  }
+
+  .closeButton {
+    padding: 0.4rem 0.8rem;
+    top: 0.8rem;
+    right: 0.8rem;
+  }
+}
+
+.addRelationContainer {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: var(--background-color);
+  border: 1px solid var(--cinza);
+  border-radius: 12px;
+}
+
+.addRelationRow {
+  display: flex;
+  flex-direction: column;
+}
+
+.addRelationTitle {
+  color: var(--font_color-secondary);
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--cinza);
+  padding-bottom: 0.3rem;
+}
+
+.addRelationSelect {
+  width: 100%;
+  padding: 0.8rem;
+  border-radius: 8px;
+  border: 1px solid var(--cinza);
+  background: var(--cinza_medio);
+  color: var(--font_color-secondary);
+  margin-bottom: 1rem;
+  transition: background 0.2s ease, border 0.2s ease;
+  margin-top: 0.4rem;
+}
+
+.addRelationSelect:hover {
+  background: var(--background-even);
+}
+
+.addRelationButton {
+  background: var(--vermelho);
+  color: var(--font_color-primary);
+  padding: 0.7rem 1.2rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.2s ease, transform 0.2s ease;
+  align-self: flex-end;
+}
+
+.addRelationButton:hover {
+  background: #a31313;
+  transform: scale(1.05);
+}
+
+.relationList {
+  margin-top: 1rem;
+  list-style: none;
+  padding: 0;
+}
+
+.relationItem {
+  background: var(--cinza_medio);
+  color: var(--font_color-secondary);
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.relationItem:hover {
+  background: var(--cinza);
+}
+
+.removeRelationButton {
+  background: var(--vermelho);
+  color: var(--font_color-primary);
+  border: none;
+  border-radius: 6px;
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.removeRelationButton:hover {
+  background: #a31313;
+  transform: scale(1.05);
+}
