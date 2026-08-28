@@ -1,6 +1,6 @@
 import { createContext, useState, useContext, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { loginUser } from '@/services/AuthService';
+import { loginUser, logoutUser } from '@/services/AuthService';
 import { getMe } from '@/services/UserService';
 
 const AuthContext = createContext(null);
@@ -51,6 +51,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   const logout = () => {
+    logoutUser().catch(() => {});
     setUser(null);
     navigate('/');
   };

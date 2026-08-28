@@ -1,0 +1,14 @@
+{
+   "configurations": [
+      {
+         "type": "java",
+         "name": "Spring Boot-ApiMonolitoApplication<api-monolito>",
+         "request": "launch",
+         "cwd": "${workspaceFolder}",
+         "mainClass": "com.squad13.apimonolito.ApiMonolitoApplication",
+         "projectName": "api-monolito",
+         "args": "",
+         "envFile": "${workspaceFolder}/.env"
+      }
+   ]
+}

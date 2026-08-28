@@ -12,7 +12,6 @@ export const getAllUsers = async () => {
   return data;
 };
 
-// usa o método do backend para puxar usuários do banco pela sua role (papel).
 
 export const getUsersByRole = async (role) => {
   const data = await authFetch(`${API_URL}/user/papel/${role.toUpperCase()}`, {

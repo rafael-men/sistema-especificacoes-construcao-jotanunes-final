@@ -22,6 +22,9 @@ public class EmailService {
 
     private final JavaMailSender mailSender;
 
+    @org.springframework.beans.factory.annotation.Value("${app.mail.sender}")
+    private String from;
+
     public void sendHtmlMail(String target, String subject, String html) throws MessagingException {
         MimeMessage message = mailSender.createMimeMessage();
         MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
@@ -29,7 +32,7 @@ public class EmailService {
         helper.setTo(target);
         helper.setSubject(subject);
         helper.setText(html, true);
-        helper.setFrom("MS_XPacz6@test-vz9dlem59574kj50.mlsender.net");
+        helper.setFrom(from);
 
         mailSender.send(message);
     }

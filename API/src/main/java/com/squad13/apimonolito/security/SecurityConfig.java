@@ -48,7 +48,9 @@ public class SecurityConfig {
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers("/actuator/health/**").permitAll()
                         .requestMatchers("/actuator/health").permitAll()
-                        .requestMatchers("/api/user/auth/**").permitAll()
+                        .requestMatchers("/api/user/auth/login").permitAll()
+                        .requestMatchers("/api/user/auth/register").permitAll()
+                        .requestMatchers("/api/user/auth/logout").permitAll()
                         .requestMatchers("/swagger-ui/**").permitAll()
                         .requestMatchers("/v3/api-docs/**").permitAll()
                         .requestMatchers("/swagger-ui.html").permitAll()

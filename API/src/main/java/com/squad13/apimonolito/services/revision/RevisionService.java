@@ -349,7 +349,6 @@ public class RevisionService {
         return list != null ? list : Collections.emptyList();
     }
 
-    // TODO: Decidir se o Empreendimento retorna para elaboração quando uma revisão é deletada
     public void delete(Long id) {
         for (RevDocElementEnum val : RevDocElementEnum.values()) {
             documentSearch.deleteByRevisionId(id, val.getRevDocument());

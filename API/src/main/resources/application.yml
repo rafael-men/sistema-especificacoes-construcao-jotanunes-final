@@ -5,9 +5,7 @@ spring:
   application:
     name: api-monolito
   config:
-    # .env.properties - ambiente local
-    # .env.prod.properties - ambiente preparado para deploy A
-    import: optional:file:.env.prod.properties
+    import: optional:file:.env[.properties]
 
   data:
     mongodb:
@@ -38,10 +36,10 @@ spring:
     locations: classpath:db/migration/final
 
   mail:
-    host: smtp.mailersend.net
+    host: ${MAIL_HOST:smtp.mailersend.net}
     port: 587
-    username: "MS_XPacz6@test-vz9dlem59574kj50.mlsender.net"
-    password: "mssp.gheWaHY.3z0vklo3xrxl7qrx.yji226N"
+    username: ${MAIL_USERNAME:MS_XPacz6@test-vz9dlem59574kj50.mlsender.net}
+    password: ${MAIL_PASSWORD:mssp.gheWaHY.3z0vklo3xrxl7qrx.yji226N}
     properties:
       mail:
         smtp:
@@ -71,6 +69,10 @@ springdoc:
     path: /swagger-ui.html
     enabled: true
     persist-authorization: true
+
+app:
+  mail:
+    sender: ${MAIL_FROM:MS_XPacz6@test-vz9dlem59574kj50.mlsender.net}
 
 api:
   cors:

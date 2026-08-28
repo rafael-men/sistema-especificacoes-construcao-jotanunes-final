@@ -29,6 +29,7 @@ public class Usuario extends Auditable implements UserDetails {
     private String nome;
 
     @Column(name = "ds_senha", nullable = false, length = 255)
+    @com.fasterxml.jackson.annotation.JsonIgnore
     private String senha;
 
     @Column(name = "ds_email", length = 100)

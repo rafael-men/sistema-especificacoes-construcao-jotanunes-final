@@ -1,38 +1,40 @@
 import { API_URL } from '../main.jsx';
 
+const cookieOptions = {
+  credentials: 'include',
+};
+
 export const loginUser = async (email, password) => {
   const response = await fetch(`${API_URL}/user/auth/login`, {
     method: 'POST',
+    ...cookieOptions,
     headers: {
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({ email, password }),
   });
 
-  const token = await response.text();
-
   if (!response.ok) {
     throw new Error('Falha no login');
   }
-
-  if (!token.startsWith('ey')) {
-    console.error('Resposta inesperada no login:', token);
-    throw new Error('Resposta inválida do servidor');
-  }
-
-  localStorage.setItem('bearerToken', token);
 };
-export const authFetch = async (url, options = {}) => {
-  const token = localStorage.getItem('bearerToken');
 
+export const logoutUser = async () => {
+  await fetch(`${API_URL}/user/auth/logout`, {
+    method: 'POST',
+    ...cookieOptions,
+  });
+};
+
+export const authFetch = async (url, options = {}) => {
   const headers = {
     ...(options.headers || {}),
-    'Authorization': `Bearer ${token}`,
     'Content-Type': 'application/json',
   };
 
   const response = await fetch(url, {
     ...options,
+    ...cookieOptions,
     headers,
   });
 
